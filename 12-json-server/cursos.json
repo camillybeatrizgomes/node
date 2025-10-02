@@ -1,0 +1,19 @@
+{
+  "cursos": [
+    {
+      "nome": "Node.JS",
+      "valor": 900,
+      "id": "1"
+    },
+    {
+      "nome": "Java Spring",
+      "valor": 1500,
+      "id": "2"
+    },
+    {
+      "nome": "React JS",
+      "valor": 1200,
+      "id": "3"
+    }
+  ]
+}

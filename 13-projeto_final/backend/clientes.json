@@ -1,0 +1,24 @@
+{
+  "clientes": [
+    {
+      "nome": "Camilly",
+      "idade": "22",
+      "id": "1"
+    },
+    {
+      "nome": "Beatriz",
+      "idade": "25",
+      "id": 2
+    },
+    {
+      "nome": "João",
+      "idade": "27",
+      "id": "3"
+    },
+    {
+      "nome": "Henrique",
+      "idade": "34",
+      "id": "4"
+    }
+  ]
+}

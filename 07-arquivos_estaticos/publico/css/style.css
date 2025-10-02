@@ -1,0 +1,9 @@
+body {
+    background-color: darkgray;
+}
+
+img {
+    width: 200px;
+    margin: auto;
+    display: block;
+}

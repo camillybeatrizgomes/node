@@ -1,0 +1,324 @@
+AULA 1: 
+Para rodar um arquivo javascript usamos o comando:
+    node nome-do-arquivo
+
+AULA 2: 
+Para exportar uma função ou variável em um arquivo javascript, usamos:
+    module.exports = { nome-da-funcao-ou-variavel }
+No arquivo app.js, fazemos a importação do arquivo calculos.js usando a função require().
+
+AULA 3:
+Para criar um servidor web simples usando o módulo HTTP nativo do Node.js, basta
+primeiro, você precisa "chamar" o módulo http, usando o comando:
+    var http = require('http');
+Depois, você usa o comando http.createServer() para criar o servidor. Dentro dele, 
+você diz o que o servidor deve fazer quando alguém o acessa (por exemplo, exibir uma
+mensagem). Ela recebe uma função como parâmetro que será executada sempre que alguém 
+acessar o servidor.
+Esta é a função que define o que o servidor fará. Ela tem dois parâmetros:
+    - req (request): Representa a requisição, ou seja, as informações que vêm do navegador do usuário (como o endereço acessado ou dados enviados).
+    - res (response): Representa a resposta, ou seja, as informações que o servidor vai enviar de volta para o navegador.
+
+Usando o comando res.write() envia o conteúdo para o navegador. Ele permite que você escreva a resposta do servidor, que pode ser texto, HTML, etc.
+
+E o comando res.end() que é fundamental para finalizar a resposta. O servidor só irá enviar a resposta completa ao navegador depois que esta função for chamada.
+
+E por último o comando .listen() faz com que o servidor comece a "escutar" por requisições na porta 8080. Ou seja, ele define o endereço e a porta onde o seu servidor estará ativo, que neste caso é localhost:8080.
+
+AULA 4:
+O Nodemon, um módulo do Node.js, é uma ferramenta para resolver o problema de ter
+que reiniciar o servidor manualmente a cada alteração no código.
+Para instalar o Nodemon usamos o comando:
+    npm install -g nodemon.
+Quando você usa o -g, você está instalando o pacote Nodemon de forma global no seu computador. 
+
+Em seguida, para iniciar o servidor usando o Nodemon basta usar o comando 
+    nodemon app.js.
+Com o Nodemon, o servidor é reiniciado automaticamente a cada alteração no código, 
+permitindo que a mudança seja vista no navegador sem a necessidade de intervenção 
+manual.
+
+AULA 5:
+O Express é uma ferramenta que ajuda a criar aplicações de forma mais estruturada, especialmente para gerenciar rotas.
+Para instalar o Express, use o comando: 
+    npm install express ou apenas npm i express
+Usando a função require() busca o Express, que foi instalado na pasta node_modules, 
+e o armazena em uma variável chamada express. O comando para importa o framework 
+Express é o seguinte:
+    const express = require('express');
+
+Depois, você cria uma instância do Express. Pense em app como o objeto principal da sua aplicação, que será usado para configurar rotas, ouvir requisições e gerenciar o servidor, da seguinte forma: 
+    const app = express();
+
+Para definindo uma rota use a função .get() indica que a aplicação vai responder a requisições do tipo GET (o tipo mais comum para acessar páginas).
+    app.get('/', function(req, res) { ... });
+Os parâmetros:
+    - O primeiro parâmetro, '/', é a URL. Neste caso, a barra (/) representa a página inicial (a raiz) da sua aplicação.
+    - A função interna com os parâmetros req e res é executada sempre que a rota '/' é acessada.
+    - req (request): Contém as informações da requisição feita pelo usuário.
+    - res (response): Usada para enviar a resposta de volta ao usuário.
+Depois, Usando o comando res.write() envia o conteúdo para o navegador e o comando res.end() para finalizar a resposta.
+E por fim, definimos a porta onde o seu servidor estará ativo, que neste caso é localhost:8080.
+
+AULA 6: 
+O processo começa com a criação de um projeto, onde o Express é instalado via npm. Em seguida, dois arquivos são criados: um arquivo HTML simples (pagina.html), que será a página a ser exibida, e um arquivo JavaScript (app.js), que contém o código do servidor.
+
+No arquivo JavaScript, o Express é importado e configurado para iniciar um servidor. A parte mais importante é a rota, que é definida para o endereço principal (a barra /). Dentro dessa rota, em vez de enviar uma resposta de texto, a função res.sendFile() é utilizada. Essa função é responsável por enviar um arquivo para o navegador.
+
+Para que a função encontre o arquivo, o vídeo utiliza a variável __dirname, que é uma variável global do Node.js que retorna o caminho completo para a pasta atual. Ao combinar __dirname com o nome do arquivo (pagina.html), a aplicação consegue encontrar e exibir a página corretamente no navegador. No final, o servidor é iniciado e a página é acessada pelo navegador na URL localhost:8080.
+
+AULA 7:
+Para que o servidor Express consiga "enxergar" e servir esses arquivos, é necessário adicionar uma linha de código no arquivo principal da aplicação (app.js). O comando app.use(express.static(__dirname + '/public')) é usado para especificar que o Express deve tratar a pasta public como um diretório de arquivos estáticos. A partir desse momento, qualquer arquivo dentro dessa pasta pode ser acessado pelo navegador.
+
+Finalmente, no arquivo HTML, o vídeo mostra como vincular os arquivos. O caminho para o arquivo estático não precisa incluir a pasta public. Você pode se referir diretamente às subpastas, como /css/estilos.css para o arquivo CSS ou /imagens/node.png para a imagem. Dessa forma, o servidor consegue encontrar e exibir os arquivos corretamente na página.
+
+AULA 8:
+O processo começa com a instalação de dois módulos: express e body-parser. O express é usado para criar o servidor e as rotas, e o body-parser é o módulo que vai "ler" os dados enviados pelo formulário.
+Para instalar o BodyParser usamos o comando:
+    npm install body-parser
+Iniciamos então criando dois arquivos: um HTML (formulario.html) com um formulário simples que envia os dados para uma rota de nome /receber, usando o método POST. O método POST é importante porque envia os dados de forma mais segura, escondendo-os da URL. O outro arquivo é o JavaScript (app.js), que contém o código do servidor.
+
+No arquivo app.js, o body-parser é configurado para entender os dados enviados no formato correto. Em seguida, são criadas duas rotas:
+- A primeira rota (/) exibe o arquivo formulario.html.
+- A segunda rota (/receber) usa o método POST para receber os dados do formulário. O body-parser entra em ação aqui, permitindo que o servidor acesse os dados enviados (como o nome do usuário) através do objeto req.body. O vídeo mostra como é simples pegar o valor do campo "nome" usando o comando req.body.nome.
+
+Por fim, quando o formulário é preenchido e enviado, o servidor Node.js usa o body-parser para processar a requisição e exibir uma mensagem personalizada com o nome que foi digitado. Isso mostra a importância do body-parser para interagir com formulários em aplicações web.
+
+AULA 9:
+O processo começa com a instalação dos módulos express e express-handlebars, com os comandos:
+    npm i express | npm i express-handlebars
+E Em seguida, é montada uma estrutura de pastas específica que o express-handlebars exige:
+
+- Uma pasta chamada views é criada para guardar todas as páginas do site.
+- Dentro da pasta views, é criada uma subpasta chamada layouts para armazenar o layout padrão.
+
+O arquivo principal do layout (principal.handlebars) é criado na pasta layouts com a estrutura básica do HTML. A parte mais importante desse arquivo é a tag especial {{{body}}}, que funciona como um "espaço reservado" onde o conteúdo de cada página individual será inserido.
+
+Com a estrutura de pastas e o layout principal prontos, são criadas as páginas de conteúdo (como inicio.handlebars e sobre.handlebars) diretamente na pasta views. No arquivo app.js do servidor, o express-handlebars é configurado para usar o layout padrão (principal).
+
+Por fim, são criadas as rotas do servidor. Em vez de enviar um arquivo HTML estático, o comando res.render() é usado para "renderizar" os templates. Por exemplo, a rota / renderiza a página inicio, e a rota /sobre renderiza a página sobre. O express-handlebars pega o conteúdo de cada página e o "injeta" no layout principal, criando a página completa para o navegador. Isso simplifica o desenvolvimento e garante que todas as páginas sigam o mesmo padrão visual.
+
+AULA 10:
+O  uso do Express Handlebars é muito mais amplo e aborda três funcionalidades principais: partials, condicionais (if/else) e laços de repetição (each).
+
+- Partials: Para evitar a repetição de código
+
+Para que em um site com várias páginas (como "Início" e "Sobre"), partes do código HTML (como o menu de navegação) são frequentemente repetidas. Essa é uma má prática de programação. A solução é usar partials. Ele mostra como criar uma pasta partials dentro da pasta views e colocar o código do menu em um arquivo separado, como menu.handlebars. Depois, em cada página, basta usar a sintaxe {{> menu}} para incluir o menu. Isso mantém o código organizado e fácil de manter, pois qualquer mudança no menu é feita em apenas um lugar.
+
+- Condicionais (if/else): Para exibir conteúdo dinâmico
+
+Para exibir conteúdo diferente dependendo de uma condição, é feito passando um dado (por exemplo, gostando_de_node: true) de uma rota no arquivo app.js para a view (inicio.handlebars). Na view, a sintaxe {{#if gostando_de_node}} ... {{/if}} é usada para mostrar um bloco de código apenas se a condição for verdadeira. Ele também mostra como adicionar um bloco {{else}} para exibir um conteúdo diferente quando a condição for falsa.
+
+- Laços de Repetição (each): Para exibir listas de dados
+
+Por fim, para exibir uma lista de dados de forma dinâmica, é preciso criar um array de objetos (chamado pessoas) com informações como nome e idade no arquivo app.js. Esse array é enviado para a view. Na view, a sintaxe {{#each pessoas}}...{{/each}} é usada para repetir um bloco de código para cada item no array. Dentro desse bloco, é possível acessar as propriedades de cada objeto (como {{nome}} e {{idade}}) para criar uma tabela ou lista de forma automática, sem precisar escrever o código para cada pessoa individualmente.
+
+AULA 11:
+O node-fetch é um módulo para enviar e receber dados de APIs, o que é essencial para que o servidor se comunique com outros serviços web. Para testar o módulo, será utilizada uma API de teste chamada JSONPlaceholder.
+
+O processo é o seguinte:
+
+- Instalação: Primeiro, instalar os módulos express (para criar o servidor e as rotas) e node-fetch (para fazer a requisição HTTP), usando o comando npm install node-fetch.
+
+- Requisição: No código do servidor, ele configura uma rota. Dentro dessa rota, o comando fetch() é usado para fazer a requisição para a URL da API de teste (/users).
+
+- Processamento da Resposta: A resposta da requisição é tratada em duas etapas. A primeira etapa converte os dados da resposta para o formato JSON (.json()), e a segunda etapa recebe esses dados e os exibe no console do Visual Studio Code.
+
+Por fim, os dados são exibidos no terminal, primeiro em formato de objeto e depois em formato de tabela, o que facilita a leitura e a organização dos dados, como IDs, nomes e e-mails.
+
+AULA 12:
+O json-server é uma ferramenta para criar rapidamente uma API RESTful para fins de teste e desenvolvimento.
+
+O processo é o seguinte:
+
+- Instalação: O módulo é instalado via npm com o comando npm i json-server.
+- Criação do arquivo de dados: Um arquivo JSON é criado (por exemplo, cursos.json). Este arquivo serve como o banco de dados da API, contendo a estrutura de dados (como nome, valor e ID) que você deseja expor.
+- Execução do servidor: O servidor é iniciado com um comando simples, como json-server cursos.json. O json-server lê o arquivo JSON e automaticamente gera uma API completa com rotas de leitura, criação, alteração e exclusão, que podem ser acessadas por uma URL gerada.
+
+Por fim, a URL gerada exibe os dados do arquivo JSON no navegador, confirmando que a API falsa está funcionando e pronta para ser utilizada para testes.
+
+AULA 13:
+Para realizar requisições a uma API, existem quatro tipos principais para realizar essas operações: GET para obter informações, POST para enviar dados, PUT/PATCH para alterar dados e DELETE para remover dados.
+
+Cada um desses comandos é fundamental para a manipulação de dados em uma API, nesse exemplo, a API de cursos. Para a requisição GET, é possível recuperar todos os cursos e, em seguida, um curso específico usando seu código. A requisição POST é utilizada para adicionar um novo curso, enquanto a PUT/PATCH é usada para alterar o nome e o valor de um curso já existente. Por fim, a requisição DELETE é usada para remover um curso específico.
+
+AULA 14: 
+O projeto consiste na criação de uma API falsa, utilizando a ferramenta json-server para simular um backend.
+
+O projeto é estruturado com uma pasta principal contendo duas subpastas: backend e frontend. Na pasta backend, é criado um arquivo de dados chamado clientes.json, contendo informações de três clientes. Após a configuração, o servidor é iniciado e os dados podem ser acessados através de uma URL local, exibindo os dados dos clientes em formato JSON.
+
+AULA 15: 
+A próxima etapa do projeto é configurar o ambiente de desenvolvimento Node.js para o front-end, utilizando uma abordagem modular. O processo começa com a instalação de três módulos essenciais via npm: express, body-parser e express-handlebars.
+
+    - express: É a ferramenta que ajuda a criar o site e a organizar as diferentes partes dele.
+    - body-parser: Uma ferramenta que entende as informações que as pessoas digitam em formulários, como nome e e-mail.
+    - express-handlebars: Uma ferramenta para criar o visual das páginas do site. Ela usa "templates" com espaços em branco que são preenchidos com o conteúdo que você quer mostrar.
+
+Após a instalação, a estrutura de arquivos é organizada. Uma pasta views é criada para abrigar os templates (.handlebars). Dentro dela, a subpasta layouts é criada para o arquivo principal.handlebars, que serve como o esqueleto da página, contendo a estrutura básica de HTML como head e body. O arquivo de conteúdo, inicio.handlebars, que é criado na pasta views, tem um espaço reservado ({{{body}}}) para que o conteúdo possa ser colocado ali automaticamente.
+
+Por fim, tudo isso é conectado em um único arquivo, que é como o "cérebro" do projeto. Nele, você diz ao computador para usar as ferramentas instaladas, onde encontrar os layouts e o conteúdo, e em qual "porta" (um número, como 8080) seu site estará disponível para ser visto. Quando você acessa essa porta no seu navegador, ele mostra a página que você criou, confirmando que tudo está funcionando direitinho.
+
+AULA 16:
+Nessa etapa do projeto, o foco é personalizar uma página da internet. O objetivo é dar uma aparência mais profissional e organizada ao site.
+
+Primeiro, é preciso usar algumas ferramentas externas. Uma delas é o Bootstrap, que já vem com estilos prontos para deixar botões, formulários e tabelas mais bonitos. Outro recurso utilizado foi o site Icon Finder, de onde foi baixado um ícone para ser usado no projeto (https://www.iconfinder.com/).
+
+Depois, no projeto, os arquivos de estilo (.css) e as imagens são organizados em uma pasta pública. Para que o site consiga acessar esses arquivos, um comando específico (app.use(express.static('public'))) é usado. Ele informa ao sistema que todos os arquivos dentro dessa pasta podem ser visualizados.
+
+Para a personalização, foram usados recursos como as "classes" do Bootstrap. Por exemplo:
+
+    - A classe form-control foi aplicada a campos de texto para dar um visual mais moderno e alinhado.
+
+    - Classes como btn, btn-primary e btn-rounded foram usadas em botões para estilizá-los, mudando a cor e o formato.
+
+    - Para criar uma tabela, foram usadas tags HTML (<table>, <thead>, <tr>, <td>), e as classes table, table-bordered e table-striped foram aplicadas para deixar a tabela com bordas e linhas com cores alternadas, facilitando a leitura.
+
+Além disso, um arquivo de estilo próprio (estilos.css) foi criado para fazer ajustes finos, como centralizar o formulário e definir espaçamentos. O ícone baixado foi adicionado à página usando a tag <img>.
+
+AULA 17:
+Nessa etapa, o foco é como fazer a comunicação do front-end (a parte visual do site) com o back-end (onde os dados são armazenados), usando um recurso chamado Fetch API para obter os dados de uma API externa (a base de dados).
+
+O primeiro passo é adicionar a ferramenta que permite buscar dados de outros lugares na internet: o módulo node-fetch.
+
+    Comando/Recurso: npm i node-fetch (ou npm install node-fetch).
+
+Detalhe: Este comando instala o módulo, que é importado no arquivo principal do projeto (app.js) com a linha const fetch = require('node-fetch');. Ele é essencial para enviar requisições e buscar dados da API.
+
+OBSERVAÇÃO: A importação do node-fetch ocorreu uma mudança, e agora é necessário adicionar o seguinte trecho:
+    const fetch = (...args) => import('node-fetch').then(mod => mod.default(...args));
+
+A comunicação é configurada no servidor (back-end), dentro da rota principal da aplicação.
+    Comando/Recurso: fetch(URL_DA_API, { method: 'GET' })
+
+Detalhe: O comando fetch() é chamado e recebe dois argumentos:
+
+O endereço de onde os dados dos clientes estão localizados (exemplo: http://localhost:3000/clientes).
+
+Para criar um objeto que é necessário para a requisição, é preciso especificar o método HTTP. O método 'GET' é utilizado para indicar que o objetivo é apenas obter (buscar) dados, e não enviar ou modificar.
+    Comando/Recurso: .then(resposta => resposta.json())
+
+Detalhe: Após buscar os dados, a resposta bruta (resposta) é convertida para o formato JSON. Isso é um passo crucial para que o front-end consiga entender e usar os dados (como nome, idade e ID dos clientes).
+
+Os dados obtidos são então enviados para o template da página inicial, onde serão exibidos de forma dinâmica. O JSON convertido é passado para a função de renderização da página (res.render('inicio', { dados: resposta_json })). O nome da variável é definido como dados.
+    Comando/Recurso: Laço de Repetição Handlebars ({{#each dados}} ... {{/each}})
+
+Detalhe: Na página HTML, esse comando é usado para repetir a estrutura de uma linha da tabela para cada item (cliente) presente na variável dados.
+    Comando/Recurso: Variáveis Dinâmicas ({{nome}}, {{idade}}, {{id}})
+
+Detalhe: Dentro do laço de repetição, estas variáveis são substituídas pelos valores reais de cada cliente. Isso garante que, se houver 3 ou 30 clientes na API, a tabela será preenchida automaticamente com todas as informações.
+
+Ao final, a tabela da página exibe todos os clientes cadastrados na API de forma dinâmica, e cada linha possui um link de seleção que carrega o ID do cliente (/selecionar/{{id}}), preparando o sistema para futuras operações de alteração ou exclusão.
+
+AULA 18:
+Nessa etapa do projeto, iremos implementar como enviar dados de um formulário de uma página web para uma API (back-end) para realizar o cadastro de um novo cliente. O processo envolve a configuração do formulário no front-end e a criação de uma rota no servidor para processar e enviar esses dados.
+
+O formulário na página inicial é configurado para enviar os dados para o servidor.
+    Comando/Recurso: Atributo action="/cadastrar"
+
+Detalhe: Define para qual endereço (rota) do servidor as informações do formulário devem ser enviadas quando o usuário clicar em "Cadastrar".
+    Comando/Recurso: Atributo method="POST"
+
+Detalhe: Especifica o método HTTP que será usado para enviar os dados. O método POST é o padrão para o envio de novos dados (cadastro).
+    Comando/Recurso: Atributo name="nome" e name="idade"
+
+Detalhe: Atribui um nome de identificação a cada campo de entrada (input). Esses nomes (nome e idade) são cruciais, pois é por meio deles que o servidor consegue identificar e capturar os valores digitados pelo usuário.
+
+No código do servidor (app.js), uma nova rota é criada para receber os dados do formulário e processá-los.
+    Comando/Recurso: app.post('/cadastrar', function(req, res) { ... })
+
+Detalhe: Cria uma rota que escuta requisições do tipo POST para o endereço /cadastrar. A função de callback dentro dela é executada sempre que um formulário é enviado.
+    Comando/Recurso: let nome = req.body.nome; e let idade = req.body.idade;
+
+Detalhe: Captura os valores que vieram do formulário. O objeto req.body contém os dados, e a propriedade acessada (.nome ou .idade) corresponde ao atributo name definido nos campos do formulário.
+    Comando/Recurso: Estruturação de Dados JSON
+
+Detalhe: As informações capturadas (nome e idade) são organizadas em um objeto JSON que está pronto para ser enviado à API externa.
+
+O último passo é usar a ferramenta fetch para enviar o novo cliente para a API externa.
+    Comando/Recurso: fetch(URL_DA_API, { method: 'POST', body: JSON.stringify(dados), headers: { ... } })
+
+O method: 'POST' é repetido para informar à API que a intenção é criar um novo registro.
+
+Corpo (body): O objeto JSON com os dados do cliente é convertido em uma string (JSON.stringify(dados)) e enviado no corpo da requisição.
+
+Cabeçalhos (headers): É configurado um cabeçalho ('Content-Type': 'application/json') para informar à API que o conteúdo que está sendo enviado é do tipo JSON.
+    Comando/Recurso: res.redirect('/')
+
+Detalhe: Após o envio e o sucesso do cadastro na API, o usuário é redirecionado de volta para a rota principal, onde a lista de clientes é recarregada, exibindo o novo cliente cadastrado.
+
+AULA 19:
+Nessa etapa do projeto, iremos criar a rota e o formulário necessário para a edição e exclusão de um registro específico (cliente) em um projeto web, utilizando dados obtidos de uma API.
+
+O primeiro passo é criar uma rota no servidor que consegue buscar os dados de um único cliente, identificado pelo seu id.
+    Comando/Recurso: app.get('/selecionar/:id', function(req, res) { ... })
+
+Detalhe: Esta rota escuta o endereço /selecionar/ seguido de um ID. O trecho :id é um parâmetro de rota que captura o identificador do cliente. O valor do ID é então extraído usando req.params.id.
+    Comando/Recurso: fetch(URL_DA_API + id, { method: 'GET' })
+
+Detalhe: O comando fetch é usado para fazer uma requisição GET à API. Ao concatenar a URL base da API com o ID capturado, o sistema busca apenas os dados daquele cliente específico.
+
+A resposta da API é convertida para JSON (.then(resposta => resposta.json())) e armazenada em uma variável, pronta para ser usada no formulário.
+
+Uma nova página de template chamada selecionar.handlebars é criada a partir da página inicial. A tabela de listagem de clientes é removida, mantendo apenas o formulário de entrada de dados.
+    - Exibição dos Dados Atuais: Os dados do cliente buscados na API (nome, idade) são exibidos nos campos de entrada usando o atributo value e variáveis dinâmicas, como value="{{dados.nome}}" e value="{{dados.idade}}". Isso faz com que o formulário já venha preenchido com as informações atuais do cliente.
+    - Correção de Estilo: Foi necessário ajustar a referência aos arquivos de estilo (.css) e à imagem no layout principal, adicionando a navegação de diretório ../ (../imagens/icone.png e ../css/estilos.css).
+
+O botão de "Cadastrar" é substituído por três botões específicos para a edição:
+    - Editar: Um botão com a classe de alerta (btn-warning) para indicar a ação de alteração. Ele será o responsável por enviar os dados atualizados em uma próxima etapa.
+    - Remover: Um link com a classe de perigo (btn-danger) para indicar a exclusão do registro. Por enquanto, a rota de exclusão ainda não está implementada.
+    - Cancelar: Um link que simplesmente redireciona o usuário para a página principal (/), permitindo que ele desista da edição.
+
+Por fim, foi necessário aplicar um pequeno ajuste de estilo (margin-top) no botão principal de "Editar" para alinhá-lo corretamente com os links "Remover" e "Cancelar", garantindo uma apresentação visual organizada.
+
+AULA 20:
+Nessa etapa do projeto, iremos implementar a funcionalidade de edição (alteração) de dados de um cliente, começando pela adaptação do formulário e terminando com a criação da rota de processamento no servidor.
+
+O formulário de seleção do cliente foi ajustado para permitir a edição dos dados.
+    - Definição da Ação (<form action="/editar" method="POST">): O atributo action do formulário foi definido para a rota /editar e o método foi mantido como POST. Isso indica ao navegador que, ao submeter o formulário, os dados devem ser enviados para esta nova rota.
+    - Adição do Campo Oculto para o ID: Foi adicionado um novo campo de texto (<input type="text">) para o ID do cliente, preenchido dinamicamente com o valor {{dados.id}}. Este campo é fundamental, pois o ID é a chave para a API saber qual registro deve ser alterado.
+        Comando/Recurso: Atributo readonly
+
+Detalhe: Foi aplicado o atributo readonly ao campo de ID. Isso faz com que o valor do ID seja visível no formulário, mas impede que o usuário o altere, o que é importante para dados sensíveis ou chaves primárias.
+
+Alternativa: Pode ser considerada a opção de usar type="hidden" para ocultar completamente o campo, caso o ID não precise ser visualizado.
+
+No servidor, uma nova rota é criada para receber o ID, o nome e a idade alterados, e enviá-los para a API.
+    Comando/Recurso: app.post('/editar', function(req, res) { ... })
+
+Detalhe: Cria uma rota que escuta requisições do tipo POST para /editar, recebendo o formulário submetido.
+
+Captura de Dados: Os valores atualizados são capturados do corpo da requisição usando os nomes dos campos do formulário (exemplo: req.body.nome, req.body.idade, req.body.id).
+    Comando/Recurso: fetch(URL_DA_API + id, { method: 'PUT', ... })
+
+Detalhe: O comando fetch é utilizado para se comunicar com a API.
+
+Método: O método HTTP é definido como 'PUT', que é o padrão para atualizar (substituir) um recurso existente na API.
+
+Corpo (body): Os dados do cliente (nome e idade) são formatados em JSON e enviados no corpo da requisição.
+
+Cabeçalhos (headers): É configurado o cabeçalho 'Content-Type': 'application/json' para que a API saiba que está recebendo dados JSON.
+
+Após a API confirmar a alteração dos dados, o servidor redireciona o usuário para a página principal (res.redirect('/')). Isso recarrega a lista de clientes, exibindo o cliente com as informações atualizadas, o que confirma que a edição foi realizada com sucesso.
+
+AULA 21:
+Para finalizar o projeto, iremos implementar a funcionalidade de exclusão (remoção) de um cliente da base de dados (API) através da aplicação web.
+
+O primeiro passo é configurar o link de "Remover" no formulário de edição para que ele envie o identificador único do cliente para o servidor. O link do botão "Remover" é ajustado para apontar para a nova rota, /remover/, seguido pelo ID do cliente: href="/remover/{{dados.id}}".
+
+Detalhe: O uso da variável dinâmica {{dados.id}} é fundamental, pois garante que o ID do cliente correto seja anexado à URL. Este ID será usado pela rota do servidor para saber exatamente qual registro deletar na API.
+
+No código do servidor (app.js), uma nova rota é criada para receber a requisição de exclusão.
+    Comando/Recurso: app.get('/remover/:id', function(req, res) { ... })
+
+Detalhe: A rota é definida usando o método app.get(), pois a ação é disparada por um clique em um link. O trecho :id atua como um parâmetro para capturar o ID enviado pela URL. O valor desse ID é extraído usando req.params.id.
+
+
+O método fetch é usado para enviar o comando de exclusão à API externa.
+    Comando/Recurso: fetch(URL_DA_API + id, { method: 'DELETE' })
+
+Detalhe: O endereço da API é concatenado com o ID do cliente a ser removido. O ponto mais importante é o method: 'DELETE', que é o método HTTP padrão utilizado para instruir a API a remover o recurso especificado pelo ID.
+
+Após o sucesso da exclusão do cliente na API, o fluxo é finalizado com o redirecionamento.
+    Comando/Recurso: res.redirect('/')
+
+Detalhe: Este comando envia o usuário de volta para a rota principal do site, que lista todos os clientes. Ao retornar, o cliente excluído não estará mais na lista, confirmando que a remoção foi bem-sucedida.
